@@ -21,7 +21,7 @@ swiftc -O -sdk "$SDK" -target "$TARGET" -parse-as-library \
   Shared/*.swift App/*.swift -o "$APP/Contents/MacOS/Pomodoro"
 
 echo "→ compiling widget"
-swiftc -O -sdk "$SDK" -target "$TARGET" -parse-as-library -application-extension \
+swiftc -O -sdk "$SDK" -target "$TARGET" -parse-as-library -application-extension -Xlinker -e -Xlinker _NSExtensionMain \
   Shared/*.swift Widget/*.swift -o "$APPEX/Contents/MacOS/PomodoroWidget"
 
 cat > "$APP/Contents/Info.plist" <<EOF
